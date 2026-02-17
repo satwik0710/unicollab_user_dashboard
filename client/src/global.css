@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fixed spaces in arbitrary values */
+@layer base {
+    :root {
+        --bg-primary: #000000;
+        --bg-secondary: #293241;
+        --bg-card: #3d5a80;
+        --accent-primary: #98c1d9;
+        --accent-cta: #ee6c4d;
+        --accent-soft: #ffd3c3;
+        --highlight: #e0fbfc;
+        --text-main: #ffffff;
+        --text-muted: #e0fbfc;
+        /* Slightly dimmed white/highlight */
+    }
+}
+
+@layer base {
+    body {
+        background-color: var(--bg-primary);
+        color: var(--text-main);
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Custom scrollbar for dark theme */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--bg-primary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--bg-secondary);
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--bg-card);
+    }
+}
+
+@layer components {
+    .card-base {
+        @apply bg-[var(--bg-card)] rounded-[20px] shadow-lg transition-all duration-300;
+    }
+
+    .card-hover {
+        @apply hover:shadow-card-hover hover:-translate-y-1;
+    }
+
+    .btn-primary {
+        @apply bg-[var(--accent-cta)] text-white font-medium px-6 py-2.5 rounded-xl hover:opacity-90 transition-opacity flex items-center gap-2 shadow-glow;
+    }
+
+    .nav-item {
+        @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-[var(--bg-card)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer;
+    }
+
+    .nav-item.active {
+        @apply bg-[var(--bg-card)] text-[var(--accent-primary)] font-medium border-l-4 border-[var(--accent-primary)];
+    }
+
+    .sidebar-icon {
+        @apply text-xl;
+    }
+}

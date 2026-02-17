@@ -1,0 +1,99 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniCollab - Student Collaboration Platform dashboard</title>
+    <meta name="description" content="UniCollab is a platform for students to build, collaborate, and innovate on real-world projects.">
+    <meta name="keywords" content="student collaboration, projects, teams, innovation, dashboard">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+        @layer theme {
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #293241;
+            --bg-card: #3d5a80;
+            --accent-primary: #98c1d9;
+            --accent-cta: #ee6c4d;
+            --accent-soft: #ffd3c3;
+            --highlight: #e0fbfc;
+            --text-main: #ffffff;
+            --text-muted: #e0fbfc; /* Slightly dimmed white/highlight */
+        }
+    }
+
+    @layer base {
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-secondary); 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--bg-card); 
+        }
+    }
+
+    @layer components {
+        .card-base {
+            @apply bg-[var(--bg-card)] rounded-[20px] shadow-lg transition-all duration-300;
+        }
+        .card-hover {
+            @apply hover:shadow-[0_0_15px_rgba(152,193,217,0.2)] hover:-translate-y-1;
+        }
+        .btn-primary {
+            @apply bg-[var(--accent-cta)] text-white font-medium px-6 py-2.5 rounded-xl hover:opacity-90 transition-opacity flex items-center gap-2 shadow-[0_4px_14px_rgba(238,108,77,0.4)];
+        }
+        .nav-item {
+            @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-[var(--bg-card)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer;
+        }
+        .nav-item.active {
+            @apply bg-[var(--bg-card)] text-[var(--accent-primary)] font-medium border-l-4 border-[var(--accent-primary)];
+        }
+        .sidebar-icon {
+            @apply text-xl;
+        }
+    }
+    </style>
+    <script>
+        const ChartJS = window.Chart;
+    </script>
+    <meta name="twitter:title" content="UniCollab - Student Collaboration Platform dashboard">
+    <meta name="twitter:description" content="UniCollab is a platform for students to build, collaborate, and innovate on real-world projects.">
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="utils/data.js"></script>
+    <script type="text/babel" src="components/Sidebar.js"></script>
+    <script type="text/babel" src="components/Navbar.js"></script>
+    <script type="text/babel" src="components/HeroSection.js"></script>
+    <script type="text/babel" src="components/StatsGrid.js"></script>
+    <script type="text/babel" src="components/ProjectGrid.js"></script>
+    <script type="text/babel" src="components/EditProfileModal.js"></script>
+    <script type="text/babel" src="components/SettingsModal.js"></script>
+    <script type="text/babel" src="components/RightPanel.js"></script>
+    <script type="text/babel" src="components/DashboardLayout.js"></script>
+    <script type="text/babel" src="app.js"></script>
+
+</body>
+
+</html>
